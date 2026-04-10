@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Pump Design Calculator</title>
+
+<style>
+body{
+font-family: Arial;
+margin:40px;
+background:#f5f5f5;
+}
+
+.container{
+background:white;
+padding:20px;
+border-radius:10px;
+box-shadow:0 0 10px gray;
+width:500px;
+}
+
+input{
+width:120px;
+margin:5px;
+padding:5px;
+}
+
+button{
+padding:10px;
+background:#007BFF;
+color:white;
+border:none;
+border-radius:5px;
+cursor:pointer;
+}
+
+h3{
+margin-top:20px;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Pump Design Calculator</h2>
+
+<h3>INPUT</h3>
+
+P (Pressure) <input id="P"><br>
+
+Dv (Volute dia mm) <input id="Dv"><br>
+
+Ft (Allow stress) <input id="Ft"><br>
+
+Qb (Flow m3/hr) <input id="Qb"><br>
+
+Hb (Head m) <input id="Hb"><br>
+
+Nb (RPM) <input id="Nb"><br>
+
+S1 (Stages) <input id="S1"><br>
+
+S2 (Suction) <input id="S2"><br>
+
+Dsh (shaft dia cm) <input id="Dsh"><br>
+
+SpWt (specific weight) <input id="SpWt"><br>
+
+L (length cm) <input id="L"><br>
+
+Wi (impeller weight kg) <input id="Wi"><br>
+
+Wc (coupling weight kg) <input id="Wc"><br>
+
+Kr (radial thrust factor) <input id="Kr"><br>
+
+Ho (Head at 20%) <input id="Ho"><br>
+
+B (impeller width mm) <input id="B"><br>
+
+D (impeller dia mm) <input id="D"><br>
+
+E (modulus elasticity) <input id="E"><br>
+
+<br><br>
+
+<button onclick="calculate()">CALCULATE</button>
+
+<h3>OUTPUT</h3>
+
+Casing thickness = <span id="t"></span> mm<br>
+
+Specific speed = <span id="ns"></span><br>
+
+Shaft UDL weight = <span id="wl"></span> kg/cm<br>
+
+Radial thrust = <span id="tr"></span> kg<br>
+
+Deflection central load = <span id="d1"></span> cm<br>
+
+Deflection coupling = <span id="d2"></span> cm<br>
+
+Deflection UDL = <span id="d3"></span> cm<br>
+
+Total deflection = <span id="dt"></span> cm<br>
+
+</div>
+
+<script>
+
+function calculate(){
+
+P=parseFloat(P.value)
+Dv=parseFloat(Dv.value)
+Ft=parseFloat(Ft.value)
+
+Qb=parseFloat(Qb.value)
+Hb=parseFloat(Hb.value)
+Nb=parseFloat(Nb.value)
+S1=parseFloat(S1.value)
+S2=parseFloat(S2.value)
+
+Dsh=parseFloat(Dsh.value)
+SpWt=parseFloat(SpWt.value)
+
+L=parseFloat(L.value)
+
+Wi=parseFloat(Wi.value)
+Wc=parseFloat(Wc.value)
+
+Kr=parseFloat(Kr.value)
+Ho=parseFloat(Ho.value)
+B=parseFloat(B.value)
+D=parseFloat(D.value)
+
+E=parseFloat(E.value)
+
+pi=3.14
+
+t=(P*Dv)/(2*Ft)+3
+
+ns=(Nb*Math.sqrt(Qb/(S2*3600)))/Math.pow((Hb/S1),0.75)
+
+wl=pi/4*(Dsh*Dsh)*SpWt
+
+tr=Kr*Ho*D*B/1000
+
+I=pi/64*Math.pow(Dsh,4)
+
+d1=Wi*Math.pow(L,3)/(48*E*I)
+
+d2=Wc*Math.pow(L,3)/(3*E*I)
+
+d3=5*wl*Math.pow(L,4)/(384*E*I)
+
+dt=d1+d2+d3
+
+document.getElementById("t").innerHTML=t.toFixed(3)
+
+document.getElementById("ns").innerHTML=ns.toFixed(2)
+
+document.getElementById("wl").innerHTML=wl.toFixed(4)
+
+document.getElementById("tr").innerHTML=tr.toFixed(2)
+
+document.getElementById("d1").innerHTML=d1.toFixed(6)
+
+document.getElementById("d2").innerHTML=d2.toFixed(6)
+
+document.getElementById("d3").innerHTML=d3.toFixed(6)
+
+document.getElementById("dt").innerHTML=dt.toFixed(6)
+
+}
+
+</script>
+
+</body>
+</html>
